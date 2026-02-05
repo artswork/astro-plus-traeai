@@ -1,0 +1,47 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+
+const { post } = Astro.props;
+const { title, date, tags } = post.data;
+---
+
+<BaseLayout title={title} description={post.data.description}>
+  <article class="max-w-none prose prose-zinc dark:prose-invert lg:prose-lg">
+    <header class="mb-8 not-prose">
+      <h1 class="text-3xl md:text-4xl font-bold mb-2">{title}</h1>
+      <div class="flex gap-4 text-sm text-zinc-500 dark:text-zinc-400">
+        {date && <time datetime={date.toISOString()}>{date.toLocaleDateString()}</time>}
+        {tags && (
+          <div class="flex gap-2">
+            {tags.map((tag) => (
+              <span class="bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded-full text-xs">#{tag}</span>
+            ))}
+          </div>
+        )}
+      </div>
+    </header>
+    
+    <div class="content">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  /* Basic markdown styling fallback if prose is not available */
+  .content :global(h1) { @apply text-3xl font-bold mt-8 mb-4; }
+  .content :global(h2) { @apply text-2xl font-bold mt-8 mb-4; }
+  .content :global(h3) { @apply text-xl font-bold mt-6 mb-3; }
+  .content :global(p) { @apply mb-4 leading-relaxed; }
+  .content :global(ul) { @apply list-disc list-inside mb-4; }
+  .content :global(ol) { @apply list-decimal list-inside mb-4; }
+  .content :global(blockquote) { @apply border-l-4 border-zinc-300 pl-4 italic my-4; }
+  .content :global(pre) { @apply bg-zinc-100 dark:bg-zinc-800 p-4 rounded-lg overflow-x-auto mb-4; }
+  .content :global(code) { @apply font-mono text-sm bg-zinc-100 dark:bg-zinc-800 px-1 py-0.5 rounded; }
+  .content :global(img) { @apply rounded-lg max-w-full h-auto my-6; }
+</style>
