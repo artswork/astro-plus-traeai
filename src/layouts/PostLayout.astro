@@ -11,37 +11,48 @@ const { title, date, tags } = post.data;
 ---
 
 <BaseLayout title={title} description={post.data.description}>
-  <article class="max-w-none prose prose-zinc dark:prose-invert lg:prose-lg">
-    <header class="mb-8 not-prose">
-      <h1 class="text-3xl md:text-4xl font-bold mb-2">{title}</h1>
-      <div class="flex gap-4 text-sm text-zinc-500 dark:text-zinc-400">
-        {date && <time datetime={date.toISOString()}>{date.toLocaleDateString()}</time>}
-        {tags && (
-          <div class="flex gap-2">
-            {tags.map((tag) => (
-              <span class="bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded-full text-xs">#{tag}</span>
-            ))}
-          </div>
-        )}
+  <div class="max-w-[800px] mx-auto py-12 px-6">
+    <article class="max-w-none prose prose-stone lg:prose-lg prose-headings:text-[#1D1C1A] prose-p:text-[#5D5C5A] prose-a:text-[#D97757] hover:prose-a:text-[#B95D40] prose-strong:text-[#1D1C1A] prose-code:text-[#D97757]">
+      <header class="mb-10 not-prose border-b border-[#E1DFDD] pb-8">
+        <h1 class="text-3xl md:text-4xl font-bold mb-4 text-[#1D1C1A] tracking-tight">{title}</h1>
+        <div class="flex flex-wrap gap-4 text-sm text-[#9DA2A6] items-center">
+          {date && (
+            <div class="flex items-center gap-1">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+              <time datetime={date.toISOString()}>{date.toLocaleDateString()}</time>
+            </div>
+          )}
+          {tags && (
+            <div class="flex gap-2">
+              {tags.map((tag) => (
+                <span class="bg-[#F3F4F6] border border-[#E5E7EB] px-2.5 py-0.5 rounded-full text-xs text-[#5D5C5A]">#{tag}</span>
+              ))}
+            </div>
+          )}
+        </div>
+      </header>
+      
+      <div class="content">
+        <slot />
       </div>
-    </header>
-    
-    <div class="content">
-      <slot />
-    </div>
-  </article>
+    </article>
+  </div>
 </BaseLayout>
 
 <style>
   /* Basic markdown styling fallback if prose is not available */
-  .content :global(h1) { @apply text-3xl font-bold mt-8 mb-4; }
-  .content :global(h2) { @apply text-2xl font-bold mt-8 mb-4; }
-  .content :global(h3) { @apply text-xl font-bold mt-6 mb-3; }
-  .content :global(p) { @apply mb-4 leading-relaxed; }
-  .content :global(ul) { @apply list-disc list-inside mb-4; }
-  .content :global(ol) { @apply list-decimal list-inside mb-4; }
-  .content :global(blockquote) { @apply border-l-4 border-zinc-300 pl-4 italic my-4; }
-  .content :global(pre) { @apply bg-zinc-100 dark:bg-zinc-800 p-4 rounded-lg overflow-x-auto mb-4; }
-  .content :global(code) { @apply font-mono text-sm bg-zinc-100 dark:bg-zinc-800 px-1 py-0.5 rounded; }
-  .content :global(img) { @apply rounded-lg max-w-full h-auto my-6; }
+  .content :global(h1) { @apply text-3xl font-bold mt-10 mb-6 text-[#1D1C1A]; }
+  .content :global(h2) { @apply text-2xl font-bold mt-10 mb-5 text-[#1D1C1A]; }
+  .content :global(h3) { @apply text-xl font-bold mt-8 mb-4 text-[#1D1C1A]; }
+  .content :global(p) { @apply mb-6 leading-relaxed text-[#5D5C5A]; }
+  .content :global(ul) { @apply list-disc list-inside mb-6 text-[#5D5C5A]; }
+  .content :global(ol) { @apply list-decimal list-inside mb-6 text-[#5D5C5A]; }
+  .content :global(blockquote) { @apply border-l-4 border-[#D97757] pl-6 italic my-8 text-[#5D5C5A] bg-[#FAF9F6] p-6 rounded-r-lg; }
+  .content :global(pre) { @apply bg-[#191817] p-6 rounded-xl overflow-x-auto mb-8 border border-[#3D3C3A]; }
+  .content :global(code) { @apply font-mono text-sm bg-[#F3F4F6] px-1.5 py-0.5 rounded text-[#D97757]; }
+  .content :global(img) { @apply rounded-xl max-w-full h-auto my-8 border border-[#E1DFDD] shadow-sm; }
+  .content :global(hr) { @apply border-[#E1DFDD] my-10; }
+  .content :global(table) { @apply w-full border-collapse my-8; }
+  .content :global(th) { @apply text-left p-3 border-b border-[#E1DFDD] text-[#1D1C1A] font-semibold bg-[#FAF9F6]; }
+  .content :global(td) { @apply p-3 border-b border-[#E1DFDD] text-[#5D5C5A]; }
 </style>

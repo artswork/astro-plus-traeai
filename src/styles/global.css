@@ -1,35 +1,31 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
-/* Obsidian Callout Styles */
-.callout {
-  @apply my-4 rounded-md border-l-4 p-4 shadow-sm;
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
 }
 
-.callout-title {
-  @apply font-bold mb-2 flex items-center;
-}
-
-.callout-info {
-  @apply bg-blue-50 border-blue-500 text-blue-900;
-}
-
-.callout-warning {
-  @apply bg-yellow-50 border-yellow-500 text-yellow-900;
-}
-
-.callout-error, .callout-danger {
-  @apply bg-red-50 border-red-500 text-red-900;
-}
-
-.callout-success, .callout-tip {
-  @apply bg-green-50 border-green-500 text-green-900;
-}
-
-/* Typography overrides if needed */
 body {
-  @apply text-zinc-900 bg-white dark:bg-zinc-900 dark:text-zinc-100;
+  @apply bg-[#FAF9F6] text-[#1D1C1A] font-sans antialiased; /* Warm white background like the design */
 }
 
-a {
-  @apply text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300;
+/* Custom Utilities for the design */
+.btn-primary {
+  @apply bg-[#1D1C1A] text-white px-5 py-2.5 rounded-lg font-medium hover:bg-black/80 transition-colors text-sm;
+}
+
+.btn-secondary {
+  @apply bg-white border border-[#E1DFDD] text-[#1D1C1A] px-4 py-2 rounded-lg font-medium hover:bg-gray-50 transition-colors text-sm;
+}
+
+.nav-link {
+  @apply text-[#1D1C1A] hover:text-[#D97757] font-medium text-sm flex items-center gap-1 cursor-pointer transition-colors;
+}
+
+.footer-link {
+  @apply text-[#9DA2A6] hover:text-white text-sm block mb-3 transition-colors;
+}
+
+.footer-heading {
+  @apply text-white font-medium mb-4 text-sm;
 }

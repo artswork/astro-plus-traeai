@@ -10,39 +10,55 @@ const posts = (await getCollection('posts'))
     return 0;
   });
 
-const title = "Digital Garden";
+const title = "Resilience - artswork";
 const description = "Notes, thoughts, and explorations.";
 ---
 
 <BaseLayout title={title} description={description}>
-  <section class="py-12 mb-12 text-center border-b border-zinc-100 dark:border-zinc-800">
-    <h1 class="text-4xl font-extrabold tracking-tight mb-4">{title}</h1>
-    <p class="text-xl text-zinc-500 dark:text-zinc-400 max-w-2xl mx-auto">{description}</p>
-  </section>
+  <div class="flex flex-col items-center justify-center min-h-[60vh] text-center px-4">
+    <div class="mb-8">
+      <img src="/images/mlaif9if-m0mlxki.svg" alt="App Unavailable Icon" class="w-20 h-20 md:w-24 md:h-24 mx-auto" />
+    </div>
+    
+    <h1 class="text-4xl md:text-5xl font-medium tracking-tight mb-6 text-[#1D1C1A]">
+      App unavailable
+    </h1>
+    
+    <p class="text-xl text-[#5D5C5A] max-w-2xl mx-auto leading-relaxed mb-10">
+      Unfortunately, Claude is only available in certain regions<br class="hidden md:block" />
+      right now. Please contact support if you think you’re<br class="hidden md:block" />
+      getting this message in error.
+    </p>
+    
+    <a href="#" class="bg-[#1D1C1A] text-white px-8 py-3 rounded-xl font-medium text-lg hover:bg-black/90 transition-colors shadow-sm">
+      View supported countries
+    </a>
+  </div>
 
-  <section>
-    <h2 class="text-2xl font-bold mb-6">Recent Posts</h2>
+  <!-- Hidden/Secondary Blog Section to preserve functionality -->
+  <section class="max-w-[1440px] mx-auto px-6 py-16 border-t border-[#E1DFDD]">
+    <h2 class="text-2xl font-bold mb-8 text-[#1D1C1A]">Latest Updates</h2>
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {posts.map((post) => (
         <a href={`/posts/${post.slug}`} class="block group">
-          <article class="h-full border border-zinc-200 dark:border-zinc-800 rounded-lg p-6 hover:shadow-md transition-shadow bg-white dark:bg-zinc-900">
-            <h3 class="text-xl font-bold mb-2 group-hover:text-indigo-600 transition-colors">
+          <article class="h-full border border-[#E1DFDD] rounded-xl p-6 hover:shadow-md transition-all bg-white">
+            <h3 class="text-xl font-bold mb-2 group-hover:text-[#D97757] transition-colors text-[#1D1C1A]">
               {post.data.title}
             </h3>
             {post.data.date && (
-              <time class="text-xs text-zinc-500 block mb-3" datetime={post.data.date.toISOString()}>
+              <time class="text-xs text-[#9DA2A6] block mb-3" datetime={post.data.date.toISOString()}>
                 {post.data.date.toLocaleDateString()}
               </time>
             )}
             {post.data.description && (
-              <p class="text-zinc-600 dark:text-zinc-400 text-sm line-clamp-3">
+              <p class="text-[#5D5C5A] text-sm line-clamp-3">
                 {post.data.description}
               </p>
             )}
             {post.data.tags && (
               <div class="mt-4 flex flex-wrap gap-2">
                 {post.data.tags.slice(0, 3).map(tag => (
-                  <span class="text-xs bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-full text-zinc-600 dark:text-zinc-400">
+                  <span class="text-xs bg-[#F3F4F6] px-2 py-1 rounded-full text-[#5D5C5A]">
                     #{tag}
                   </span>
                 ))}
@@ -52,10 +68,5 @@ const description = "Notes, thoughts, and explorations.";
         </a>
       ))}
     </div>
-    {posts.length === 0 && (
-      <div class="text-center py-12 text-zinc-500">
-        <p>No posts found. Create your first note in Obsidian!</p>
-      </div>
-    )}
   </section>
 </BaseLayout>
